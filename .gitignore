@@ -1,6 +1,6 @@
 # Prerequisites
 *.d
-
+__pycache__
 # Compiled Object files
 *.slo
 *.lo
@@ -30,3 +30,7 @@
 *.exe
 *.out
 *.app
+
+# files
+GeneratedGraphs/
+TestResults/
