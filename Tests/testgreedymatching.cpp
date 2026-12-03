@@ -1,3 +1,22 @@
+/*
+ @author      Mouanes Bouali, VUT FIT Brno, xboualm00
+               generated with help of Claude LLM
+  @brief
+  This script tests the core behavior of the greedy weighted matching
+  algorithm. It checks empty and simple graphs, verifies that the returned
+  edges form a valid matching, and shows that choosing the heaviest edge first
+  can produce a result that is not globally optimal.
+
+  format: Helpers
+                  calculateTotalWeight()
+                  isValidMatching()
+          Tests
+                  Empty graph
+                  Single edge
+                  Triangle
+                  Independent edges
+                  Greedy trap
+*/
 #define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 #include "../greedyMatching.cpp" // Make sure this matches your actual file name!
