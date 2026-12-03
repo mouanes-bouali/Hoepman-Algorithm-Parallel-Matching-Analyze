@@ -1,4 +1,19 @@
-// testGraphGenerator.cpp
+/*
+ @author      Mouanes Bouali, VUT FIT Brno, xboualm00
+               generated with help of Claude LLM
+  @brief
+  This script tests the graphGenerator by creating small graphs and checking
+  their expected structure. It covers the empty, path, circle, star, complete,
+  base, tree, and Barabasi-Albert graphs, including edge counts, degrees,
+  duplicate edges, self-loops, connectivity, and repeatable generation.
+
+  format: Helpers
+                  deg()
+                  countDeg()
+          Tests
+                  Graph structure and edge counts
+                  Random graph properties and repeatability
+*/
 #define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 #include "../graphGenerator.cpp"
@@ -92,6 +107,30 @@ TEST_CASE("base graph random", "[gen]") {
     }
     
 }   
+
+TEST_CASE("random graph generation is repeatable", "[gen][deterministic]") {
+    graphGenerator gen;
+    Graph firstBase, secondBase;
+    gen.createBaseGraph(firstBase, 40, 80);
+    gen.createBaseGraph(secondBase, 40, 80);
+    REQUIRE(firstBase.edges.size() == secondBase.edges.size());
+    for (size_t i = 0; i < firstBase.edges.size(); ++i) {
+        REQUIRE(firstBase.edges[i].u == secondBase.edges[i].u);
+        REQUIRE(firstBase.edges[i].v == secondBase.edges[i].v);
+        REQUIRE(firstBase.edges[i].weight == secondBase.edges[i].weight);
+    }
+
+    Graph firstBa, secondBa;
+    gen.createBarabasiAlbertGraph(firstBa, 40, 3);
+    gen.createBarabasiAlbertGraph(secondBa, 40, 3);
+    REQUIRE(firstBa.edges.size() == secondBa.edges.size());
+    for (size_t i = 0; i < firstBa.edges.size(); ++i) {
+        REQUIRE(firstBa.edges[i].u == secondBa.edges[i].u);
+        REQUIRE(firstBa.edges[i].v == secondBa.edges[i].v);
+        REQUIRE(firstBa.edges[i].weight == secondBa.edges[i].weight);
+    }
+}
+
 TEST_CASE("tree graph", "[gen]") {
     graphGenerator gen;
     Graph g;
