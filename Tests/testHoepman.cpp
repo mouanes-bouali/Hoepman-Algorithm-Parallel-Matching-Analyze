@@ -1,3 +1,23 @@
+/*
+  @author      Mouanes Bouali, VUT FIT Brno, xboualm00
+               generated with help of Claude LLM
+  @brief
+  This script tests the sequential and parallel versions of the Hoepman
+  matching algorithm. It checks that both return valid matchings with the
+  same edges and weight on small graphs, stay consistent across thread counts,
+  and continue to return valid results on larger random graphs.
+
+  format: Helpers
+                  totalWeight()
+                  isValidMatching()
+                  edgeSet()
+                  weightBetween()
+                  randomGraph()
+          Tests
+                  Small deterministic cases
+                  Parallel and sequential comparison
+                  Larger random graph stress test
+*/
 #define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 #include "../hoepmanAlgortihm.cpp"   
