@@ -1,3 +1,15 @@
+/*
+* 
+  @author      Mouanes Bouali, VUT FIT Brno, xboualm00
+  @brief
+  this class was made at first, to help me have a clear vision on the matching problem
+  
+  format: Public: 
+                
+          Private:
+                 
+
+*/
 #include "graph.hpp"
 #include <algorithm>
 
